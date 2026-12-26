@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="graphite">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chess Puzzle Trainer</title>
+<meta name="description" content="A puzzle trainer built from your own games and mistakes, with spaced repetition and per-theme ratings. Static snapshot published from the Chess Puzzle Trainer Space.">
+<link rel="stylesheet" href="vendor/chessground.base.css">
+<link rel="stylesheet" href="vendor/chessground.cburnett.css">
+<link rel="stylesheet" href="assets/style.css">
+<script src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/ort.wasm.min.js"></script>
+</head>
+<body>
+<div id="app">
+  <header id="appbar">
+    <div class="appbar-left">
+      <span class="brand">Chess Puzzle Trainer</span>
+      <span id="review-pill" class="pill review-pill" hidden></span>
+    </div>
+    <nav id="topnav" aria-label="Main">
+      <button data-nav="today" class="topnav-btn">Today</button>
+      <button data-nav="puzzles" class="topnav-btn">Train</button>
+      <button data-nav="sim" class="topnav-btn">Play</button>
+      <button data-nav="openings" class="topnav-btn">Repertoire</button>
+      <button data-nav="sim-review" class="topnav-btn">Game review</button>
+      <button data-nav="recent-losses" class="topnav-btn">Recent Losses</button>
+      <button data-nav="analytics" class="topnav-btn">Analytics</button>
+      <button data-nav="library" class="topnav-btn">Library</button>
+    </nav>
+    <div class="appbar-right">
+      <button id="theme-switch" class="theme-switch" title="Switch desktop theme">Forest</button>
+      <span id="rating-chip" class="pill rating-chip" title="Your puzzle rating">–</span>
+      <button id="info-btn" class="info-btn" aria-label="About this screen">i</button>
+    </div>
+  </header>
+
+  <div id="shell">
+    <aside id="rail" hidden></aside>
+    <main id="main" tabindex="-1"></main>
+  </div>
+
+  <nav id="bottomnav" aria-label="Main">
+    <button data-nav="today" class="nav-btn"><span class="nav-ico">▦</span>Today</button>
+    <button data-nav="puzzles" class="nav-btn"><span class="nav-ico">♞</span>Puzzles</button>
+    <button data-nav="openings" class="nav-btn"><span class="nav-ico">♜</span>Openings</button>
+    <button data-nav="sim" class="nav-btn"><span class="nav-ico">♟</span>Sim</button>
+    <button data-nav="more" class="nav-btn"><span class="nav-ico">•••</span>More</button>
+  </nav>
+</div>
+
+<div id="modal-root"></div>
+<div id="toast" hidden></div>
+
+<script type="module" src="assets/main.js"></script>
+</body>
+</html>
